@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByBÆRT — Icons, Redrawn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#EFE7DA;
+    --cream-dim:#E4D9C6;
+    --ink:#17130F;
+    --ink-2:#221C17;
+    --ruby:#9A2434;
+    --bronze:#B08F63;
+    --orange:#FF4E17;
+    --on-dark-dim: rgba(239,231,218,0.62);
+    --rule-dark: 1px solid rgba(239,231,218,0.14);
+    --rule-light: 1px solid rgba(23,19,15,0.16);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'IBM Plex Sans', sans-serif; -webkit-font-smoothing:antialiased; background:var(--cream); color:var(--ink); }
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.04em;}
+  .display{font-family:'Space Grotesk', sans-serif; font-weight:700; letter-spacing:-0.01em;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 40px;}
+  @media(max-width:720px){ .wrap{padding:0 22px;} }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:26px 0; transition:background .3s, padding .3s;
+  }
+  header.solid{ background:rgba(23,19,15,0.92); backdrop-filter:blur(6px); padding:16px 0; }
+  .navrow{ display:flex; align-items:center; justify-content:space-between; }
+  .wordmark{ font-size:19px; color:var(--cream); letter-spacing:0.03em; }
+  .wordmark span{color:var(--ruby);}
+  .navlinks{ display:flex; gap:34px; }
+  .navlinks a{ font-size:11px; text-transform:uppercase; color:var(--on-dark-dim); transition:color .2s; }
+  .navlinks a:hover{ color:var(--cream); }
+  .nav-cta{ font-size:11px; text-transform:uppercase; color:var(--cream); border:1px solid rgba(239,231,218,0.4); padding:9px 16px; }
+  .nav-cta:hover{ border-color:var(--cream); }
+  @media(max-width:780px){ .navlinks{display:none;} }
+
+  /* ---------- FULL-BLEED STORY SECTIONS (dark) ---------- */
+  .story{
+    min-height:100vh; position:relative; display:flex; align-items:flex-end;
+    background:linear-gradient(180deg,#1c1712 0%, #17130F 60%);
+    overflow:hidden; color:var(--cream);
+  }
+  .story-content{ position:relative; z-index:2; padding:0 0 90px; width:100%; }
+  .story .eyebrow{ font-size:11px; text-transform:uppercase; color:var(--bronze); margin-bottom:18px; }
+  .story h2{ font-size:clamp(34px,6vw,68px); line-height:1.02; text-transform:uppercase; max-width:900px; }
+  .story p.desc{ margin-top:20px; max-width:460px; font-size:15px; line-height:1.65; color:var(--on-dark-dim); }
+  .story .link{ display:inline-block; margin-top:26px; font-size:11px; text-transform:uppercase; border-bottom:1px solid var(--bronze); padding-bottom:4px; color:var(--cream); }
+
+  /* atmosphere placeholders standing in for photography */
+  .atmos{ position:absolute; inset:0; z-index:1; }
+  .atmos::before{ content:''; position:absolute; inset:0; }
+  .atmos .frame{
+    position:absolute; top:24px; left:24px; right:24px; bottom:24px;
+    border:1px solid rgba(239,231,218,0.12);
+  }
+  .atmos .tag{
+    position:absolute; top:40px; right:52px; font-size:10px; color:rgba(239,231,218,0.35);
+    text-transform:uppercase;
+  }
+  .a1{ background: radial-gradient(ellipse at 70% 30%, #3a2a20 0%, #17130F 65%); }
+  .a2{ background: radial-gradient(ellipse at 20% 60%, #33231e 0%, #1c1712 60%); }
+  .a3{ background: radial-gradient(ellipse at 50% 20%, #2c2018 0%, #17130F 70%); }
+
+  /* hero specific */
+  .hero{ align-items:center; text-align:left; }
+  .hero-in{ position:relative; z-index:2; }
+  .hero .eyebrow{ display:flex; align-items:center; gap:10px; }
+  .hero .eyebrow::before{ content:''; width:24px; height:1px; background:var(--ruby); }
+  .hero h1{ font-size:clamp(52px,10vw,124px); line-height:0.9; text-transform:uppercase; }
+  .hero h1 em{ color:var(--ruby); font-style:normal; }
+  .hero-sub{ margin-top:24px; max-width:480px; font-size:16px; line-height:1.65; color:var(--on-dark-dim); }
+  .hero-car{ position:absolute; right:-4%; bottom:6%; width:70%; max-width:900px; opacity:0.9; z-index:1; }
+  .hero-car path{ fill:none; stroke:var(--cream); stroke-width:1.6; stroke-dasharray:2600; stroke-dashoffset:2600; animation:draw 3s .4s cubic-bezier(.4,0,.2,1) forwards; }
+  .hero-car .wheel{ fill:none; stroke:var(--cream); stroke-width:1.6; stroke-dasharray:220; stroke-dashoffset:220; animation:draw 1s 2.4s ease forwards; }
+  @keyframes draw{ to{stroke-dashoffset:0;} }
+  .scroll-cue{ position:absolute; bottom:34px; left:40px; z-index:2; font-size:10px; color:var(--on-dark-dim); text-transform:uppercase; display:flex; align-items:center; gap:10px; }
+  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(var(--bronze), transparent); }
+  @media(max-width:720px){ .hero-car{ width:120%; right:-20%; bottom:2%; opacity:0.5; } }
+
+  /* ---------- DOCUMENTATION SECTIONS (cream) ---------- */
+  .doc{ background:var(--cream); border-top:var(--rule-light); border-bottom:var(--rule-light); padding:100px 0; }
+  .sheet-label{ display:flex; align-items:center; gap:14px; font-size:12px; text-transform:uppercase; color:var(--bronze); margin-bottom:40px; }
+  .sheet-label .num{ color:var(--ruby); font-weight:500; }
+  .sheet-label::after{ content:''; flex:1; height:1px; background:rgba(23,19,15,0.14); }
+
+  /* process / dimension row (documentation identity marker) */
+  .process-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(23,19,15,0.14); border:var(--rule-light); margin-top:8px; }
+  @media(max-width:820px){ .process-row{grid-template-columns:1fr;} }
+  .process-cell{ background:var(--cream); padding:34px 28px; }
+  .process-cell .idx{ font-size:11px; color:var(--ruby); margin-bottom:14px; }
+  .process-cell h3{ font-family:'Space Grotesk',sans-serif; font-size:20px; margin-bottom:10px; }
+  .process-cell p{ font-size:13px; color:#5b5147; line-height:1.6; }
+
+  /* ---------- PRINTS ---------- */
+  .prints{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  @media(max-width:860px){ .prints{grid-template-columns:repeat(2,1fr);} }
+  .print{ border:var(--rule-light); aspect-ratio:3/4; position:relative; padding:14px; display:flex; flex-direction:column; justify-content:space-between; background:var(--cream-dim); }
+  .print .plate{ flex:1; border:1px dashed rgba(23,19,15,0.3); margin:8px 0; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:13px; color:var(--bronze); text-align:center; padding:10px; }
+  .print .foot{ display:flex; justify-content:space-between; font-size:10px; }
+  .print .foot .edn{ color:var(--ruby); }
+  .prints-note{ margin-top:24px; font-size:13px; color:#6b5f52; max-width:520px; }
+
+  /* ---------- PODCAST (dark, cinematic) ---------- */
+  .podcast{ background:var(--ink); color:var(--cream); padding:110px 0; }
+  .podcast-head{ display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; margin-bottom:50px; }
+  .podcast-title{ font-size:clamp(34px,6vw,64px); text-transform:uppercase; }
+  .podcast-desc{ max-width:420px; font-size:14px; color:var(--on-dark-dim); line-height:1.65; }
+  .episode-log{ border-top:var(--rule-dark); }
+  .episode{ display:grid; grid-template-columns:60px 1fr auto auto; gap:20px; align-items:center; padding:22px 0; border-bottom:var(--rule-dark); }
+  @media(max-width:720px){ .episode{grid-template-columns:40px 1fr; row-gap:6px;} .episode .dur,.episode .status{grid-column:2;} }
+  .episode .idx{ font-size:12px; color:var(--ruby); }
+  .episode h4{ font-family:'Space Grotesk',sans-serif; font-size:18px; margin-bottom:4px; }
+  .episode .topic{ font-size:12px; color:var(--on-dark-dim); }
+  .episode .dur{ font-size:12px; color:var(--on-dark-dim); }
+  .episode .status{ font-size:10px; text-transform:uppercase; border:1px solid var(--bronze); padding:4px 8px; color:var(--bronze); }
+  .episode .status.live{ border-color:var(--ruby); color:#e8899a; }
+
+  /* ---------- JOIN CTA (full bleed) ---------- */
+  .join{ background:var(--ruby); color:var(--cream); padding:120px 0; text-align:center; }
+  .join h2{ font-size:clamp(30px,5vw,58px); text-transform:uppercase; max-width:760px; margin:0 auto 30px; }
+  form{ display:flex; gap:0; border:1px solid rgba(239,231,218,0.5); max-width:400px; margin:0 auto; }
+  form input{ flex:1; background:transparent; border:none; padding:15px 16px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--cream); }
+  form input::placeholder{ color:rgba(239,231,218,0.55); }
+  form input:focus{ outline:none; }
+  form button{ background:var(--ink); color:var(--cream); border:none; padding:0 22px; font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; cursor:pointer; transition:background .2s; }
+  form button:hover{ background:var(--orange); }
+
+  /* ---------- FOOTER (global community, like reference) ---------- */
+  footer{ background:var(--ink); color:var(--cream); padding:60px 0 30px; }
+  .foot-top{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; padding-bottom:40px; border-bottom:var(--rule-dark); }
+  .foot-word{ font-size:22px; }
+  .foot-word span{ color:var(--ruby); }
+  .socials{ display:flex; gap:22px; }
+  .socials a{ font-size:11px; text-transform:uppercase; color:var(--on-dark-dim); }
+  .socials a:hover{ color:var(--cream); }
+  .foot-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:22px; font-size:11px; color:var(--on-dark-dim); }
+
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap navrow">
+    <div class="wordmark display">ByB<span>Æ</span>RT</div>
+    <nav class="navlinks mono">
+      <a href="#reimaginations">Reimaginations</a>
+      <a href="#prints">Prints</a>
+      <a href="#haendsfree">Hændsfree</a>
+    </nav>
+    <a href="#join" class="nav-cta mono">Join</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="story hero">
+  <div class="atmos a1"><div class="frame"></div><div class="tag mono">IMG — replace with photography</div></div>
+  <svg class="hero-car" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <path d="M40,168 C40,140 55,132 78,130 C92,108 150,72 230,66 C300,60 360,58 420,62 C470,65 505,74 540,90 C585,88 645,92 688,120 C712,124 730,138 736,158 L736,168" />
+    <path d="M120,130 C160,96 210,80 260,76 C310,72 400,74 460,84" />
+    <circle class="wheel" cx="150" cy="172" r="30" />
+    <circle class="wheel" cx="610" cy="172" r="30" />
+  </svg>
+  <div class="wrap hero-in">
+    <div class="story-content">
+      <div class="eyebrow mono">A DESIGN STUDIO FOR CAR CULTURE</div>
+      <h1 class="hero display">Icons,<br><em>redrawn.</em></h1>
+      <p class="hero-sub">ByBÆRT reimagines the cars that shaped car culture — liveries, restomod concepts, and prints, drawn with the same obsession as the originals.</p>
+    </div>
+  </div>
+  <div class="scroll-cue mono"><span class="line"></span>Scroll</div>
+</section>
+
+<!-- MANIFESTO STORY -->
+<section class="story">
+  <div class="atmos a2"><div class="frame"></div><div class="tag mono">IMG — workshop / studio photography</div></div>
+  <div class="wrap">
+    <div class="story-content reveal">
+      <div class="eyebrow mono">§01 — MANIFESTO</div>
+      <h2 class="display">Some cars don't need improving. They need to be seen again.</h2>
+      <p class="desc">Through a cleaner line, a braver colour, a livery the factory never dared to run. ByBÆRT sits where restomod culture meets design-house precision.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS (documentation identity) -->
+<section class="doc">
+  <div class="wrap reveal">
+    <div class="sheet-label mono"><span class="num">§02</span> PROCESS</div>
+    <div class="process-row">
+      <div class="process-cell">
+        <div class="idx mono">01 — STUDY</div>
+        <h3>Reference &amp; teardown</h3>
+        <p>Every reimagination starts from the original's real proportions, panel lines, and history — not a guess.</p>
+      </div>
+      <div class="process-cell">
+        <div class="idx mono">02 — DRAW</div>
+        <h3>Livery &amp; form</h3>
+        <p>Colour, line, and graphic language are built in Illustrator like a spec sheet, then tested across angles.</p>
+      </div>
+      <div class="process-cell">
+        <div class="idx mono">03 — RELEASE</div>
+        <h3>Print &amp; discuss</h3>
+        <p>Finished studies become numbered prints — and a topic for the next drive on Hændsfree.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REIMAGINATIONS STORY GALLERY -->
+<section class="story" id="reimaginations">
+  <div class="atmos a3"><div class="frame"></div><div class="tag mono">IMG — 911 (964) study render</div></div>
+  <div class="wrap">
+    <div class="story-content reveal">
+      <div class="eyebrow mono">§03 — REIMAGINATIONS / 01</div>
+      <h2 class="display">911 (964)<br>Track livery study</h2>
+      <p class="desc">Single-line numerals, panel-split colourway, and a graphic language built to survive at speed.</p>
+      <a href="#" class="link mono">View study</a>
+    </div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="atmos a1"><div class="frame"></div><div class="tag mono">IMG — AE86 touge concept</div></div>
+  <div class="wrap">
+    <div class="story-content reveal">
+      <div class="eyebrow mono">§03 — REIMAGINATIONS / 02</div>
+      <h2 class="display">AE86<br>Touge concept</h2>
+      <p class="desc">A tri-tone panel split built for mountain roads, not showrooms.</p>
+      <a href="#" class="link mono">View study</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRINTS (documentation) -->
+<section class="doc" id="prints">
+  <div class="wrap reveal">
+    <div class="sheet-label mono"><span class="num">§04</span> PRINTS</div>
+    <div class="prints">
+      <div class="print"><div class="foot mono"><span>BYB-P01</span><span class="edn">ED. 25</span></div><div class="plate">964 STUDY<br>PLATE A</div><div class="foot mono"><span>A2</span><span>SOLD OUT</span></div></div>
+      <div class="print"><div class="foot mono"><span>BYB-P02</span><span class="edn">ED. 40</span></div><div class="plate">AE86 STUDY<br>PLATE B</div><div class="foot mono"><span>A2</span><span>AVAILABLE</span></div></div>
+      <div class="print"><div class="foot mono"><span>BYB-P03</span><span class="edn">ED. 40</span></div><div class="plate">INTEGRALE<br>PLATE C</div><div class="foot mono"><span>A2</span><span>AVAILABLE</span></div></div>
+      <div class="print"><div class="foot mono"><span>BYB-P04</span><span class="edn">ED. —</span></div><div class="plate">NEXT DROP<br>TBA</div><div class="foot mono"><span>A2</span><span>WAITLIST</span></div></div>
+    </div>
+    <p class="prints-note">Each print is numbered, dated, and pulled from a finished livery study. Editions close when they close — no reprints.</p>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section class="podcast" id="haendsfree">
+  <div class="wrap reveal">
+    <div class="podcast-head">
+      <h2 class="podcast-title display">HÆNDSFREE</h2>
+      <p class="podcast-desc">Recorded where thoughts happen naturally — behind the wheel. Unscripted conversations about cars, automotive culture, business, technology, and life. Real roads. Real opinions.</p>
+    </div>
+    <div class="episode-log">
+      <div class="episode"><div class="idx mono">001</div><div><h4>Goodwood, One Month Later</h4><div class="topic">What the reveals actually meant, past the headlines</div></div><div class="dur mono">14:02</div><div class="status live mono">Live</div></div>
+      <div class="episode"><div class="idx mono">002</div><div><h4>Butcher or Artist</h4><div class="topic">Akira Nakai, RWB, and the line between formula and craft</div></div><div class="dur mono">11:47</div><div class="status mono">Soon</div></div>
+      <div class="episode"><div class="idx mono">003</div><div><h4>The Layoffs, From Outside</h4><div class="topic">What industry contraction signals for enthusiasts</div></div><div class="dur mono">13:10</div><div class="status mono">Soon</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="wrap reveal">
+    <h2 class="display">Follow the build. Get the next drop first.</h2>
+    <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Added';">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit" class="mono">Join</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-word display">ByB<span>Æ</span>RT</div>
+      <div class="socials mono">
+        <a href="#">Instagram</a>
+        <a href="#">Spotify</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="foot-bottom mono">
+      <span>Drawn in Prague, CZ — 2026</span>
+      <span>© ByBÆRT</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('solid', window.scrollY > 60);
+  });
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
